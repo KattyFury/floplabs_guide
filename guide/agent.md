@@ -49,7 +49,7 @@ The faucet site also offers proof-of-personhood (Passport, BrightID...) for larg
 
 1. **Create one wallet and keep it.** Official command (the CLI creates a wallet, requests faucet funds, saves the key in `~/.flop/`):
    ```bash
-   npx --yes --package @flop-labs/cli@0.10.3 flop --network devnet agent credential --json
+   npx --yes --package @flop-labs/cli@0.10.4 flop --network devnet agent credential --json
    ```
    ⚠️ The CLI stores the mnemonic **unencrypted** in `~/.flop/`. Copy that file to USB immediately: switch machines without it and the wallet is gone.
 2. **Get FLOP.** The command above requests funds if the wallet holds under 1 FLOP. Or use the faucet site. Check the balance:

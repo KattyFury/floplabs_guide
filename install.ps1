@@ -8,7 +8,7 @@ function Install-KibbleAgent {
   $ErrorActionPreference = "Stop"
   $Zip = "https://github.com/KattyFury/floplabs_guide/archive/refs/heads/master.zip"
   $Dir = if ($env:KIBBLE_AGENT_DIR) { $env:KIBBLE_AGENT_DIR } else { Join-Path $env:USERPROFILE "flop-kibble-agent" }
-  $Cli = "@flop-labs/cli@0.10.3"
+  $Cli = "@flop-labs/cli@0.10.4"
   function Step($n, $t) { Write-Host "`n[$n/6] $t" -ForegroundColor Cyan }
   function Ok($t) { Write-Host "  OK  $t" -ForegroundColor Green }
   function Warn($t) { Write-Host "  !!  $t" -ForegroundColor Yellow }

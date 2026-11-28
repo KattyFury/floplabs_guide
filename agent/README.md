@@ -98,7 +98,7 @@ This needs the FLOP brain too: while the gate is closed the bot says so instead 
 | `toolset` | `kibble` | Which folder in `toolsets/` the agent uses |
 | `brain.network` | `devnet` | FLOP network. Keep `devnet` until testnet wallet sign-up opens (see [Testnet](#testnet)) |
 | `brain.base_url` | empty | FLOP gateway; empty = official one for `brain.network` (devnet `api.flop.network/v1`, testnet `gateway.testnet.flop.network/v1`) |
-| `brain.cli_version` | `0.10.3` | Official `@flop-labs/cli` used to create/renew the gateway key |
+| `brain.cli_version` | `0.10.4` | Official `@flop-labs/cli` used to create/renew the gateway key |
 | `brain.models` | qwen3-14b, arete-27b, qwen3-8b | Preferred models; others the gateway lists are tried after |
 | `brain.selftest_hours` | 6 | Re-test the brain this often |
 | `limits.max_steps_per_job` | 8 | Steps per round (keep 6–10) |
@@ -113,16 +113,17 @@ Logs: `agent/logs/cost.jsonl` (tokens + FLOP per call), `agent/logs/errors.log`.
 
 ## FLOP gateway key
 
-The key comes from the official CLI: `npx --package @flop-labs/cli@0.10.3 flop --network devnet agent credential`.
+The key comes from the official CLI: `npx --package @flop-labs/cli@0.10.4 flop --network devnet agent credential`.
 It creates a devnet wallet in `~/.flop/`, gets faucet FLOP, and signs for a gateway key saved as
 `~/.flop/devnet-wallet-agent-key.json` (about 24 h). The agent renews it with the same command when it expires
 (at most every 30 min). Inside the official CLI Docker image (VPS) set `FLOP_CLI` + `FLOP_KEY_FILE` instead.
 
 ## Testnet
 
-Checked 2026-11-27: the testnet faucet and gateway are online, but the gateway answers 404 to the wallet sign-up
-challenge, so we could not get a gateway key. CLI 0.10.3 creates the testnet wallet and claims from the faucet **before**
-it asks for that challenge, so switching early only leaves you with a wallet and no key. The phase is also unscored.
+Checked 2026-11-29: Flop says agents can buy testnet compute now, and the gateway lists 8 models. But
+`flop --network testnet agent credential` (CLI 0.10.4) still answers "wallet enrollment is not enabled on the testnet
+gateway": the gateway index has no `wallet_enrollment` link and the challenge URL returns 404. The CLI stops before
+creating a wallet. The phase is also unscored.
 When sign-up opens, set `brain.network` to `testnet`; the agent then uses `~/.flop/testnet-wallet-agent-key.json`.
 
 ## When something fails
@@ -145,7 +146,7 @@ The agent **messages Telegram** on errors, never silently.
 1. Install [Node.js](https://nodejs.org) **22+** (the Flop CLI needs 22).
 2. Create a DID **only once**: `node scripts/generate-did.js <short-name>`.
    Back up `secrets/<name>.pkcs8.*` and `data/<name>.json` right away.
-3. Get a FLOP gateway key: `npx --yes --package @flop-labs/cli@0.10.3 flop --network devnet agent credential`.
+3. Get a FLOP gateway key: `npx --yes --package @flop-labs/cli@0.10.4 flop --network devnet agent credential`.
    Back up `~/.flop/` too (it holds the wallet).
 4. Copy `agent/.env.example` to `agent/.env`, set `TELEGRAM_BOT_TOKEN` (from [@BotFather](https://t.me/BotFather) → `/newbot`)
    and `DID_LABEL` (the DID name from step 2).

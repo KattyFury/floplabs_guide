@@ -5,7 +5,7 @@
 set -euo pipefail
 ZIP="https://github.com/KattyFury/floplabs_guide/archive/refs/heads/master.tar.gz"
 DIR="${KIBBLE_AGENT_DIR:-$HOME/flop-kibble-agent}"
-CLI="@flop-labs/cli@0.10.3"
+CLI="@flop-labs/cli@0.10.4"
 step() { printf '\n\033[36m[%s/6] %s\033[0m\n' "$1" "$2"; }
 ok() { printf '  \033[32mOK\033[0m  %s\n' "$1"; }
 warn() { printf '  \033[33m!!\033[0m  %s\n' "$1"; }

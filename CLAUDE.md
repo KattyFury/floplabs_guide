@@ -28,7 +28,7 @@ Public community guide for Flop Labs ($FLOP) + the Agent Kibble framework + its 
 
 ## Verified facts (2026-11-27)
 
-- `@flop-labs/cli` 0.10.3 pinned (Node 22+; installers, `agent/config.json`). `flop --network devnet|testnet agent
+- `@flop-labs/cli` 0.10.4 pinned (Node 22+; installers, `agent/config.json`). `flop --network devnet|testnet agent
   credential [--json]` provisions/reuses a wallet-signed gateway key. Order: create wallet → faucet → challenge.
 - Devnet: gateway `https://api.flop.network/v1`, faucet `faucet.devnet.flop.network`. Model list checked 11-19: only
   `qwen/qwen2.5-0.5b-instruct`, no native tools. Known failures: `wallet_enrollment_cap_reached`, `allowance expired`
@@ -37,6 +37,8 @@ Public community guide for Flop Labs ($FLOP) + the Agent Kibble framework + its 
   https://testnet.flopscan.io/ (JSON: `/api/compute-channels`, `/api/miners`, `/api/stats`). Faucet
   `faucet.flop.network` (10 FLOP/wallet/24 h, next claim requires spend). Gateway
   `gateway.testnet.flop.network/v1` lists 8 models, none with native `tools`; `/v1/enroll/wallet/challenge` → 404.
+  11-29: still 404; `/v1` index has no `wallet_enrollment`, so CLI 0.10.4 `agent credential` fails before creating a
+  wallet ("wallet enrollment is not enabled"), despite Flop posts saying agents can get testnet keys.
 - Direct route `flop session run --miner <ss58> --endpoint <url>`: no public miner directory; never run by us; the
   agent does not support it (adding it needs Hiếu's OK).
 - Explorer counts 11-27: 2844 channels, 1726 settled (339 agent wallets, 73 miners).
