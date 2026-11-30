@@ -42,6 +42,10 @@ Public community guide for Flop Labs ($FLOP) + the Agent Kibble framework + its 
 - Direct route `flop session run --miner <ss58> --endpoint <url>`: no public miner directory; never run by us; the
   agent does not support it (adding it needs Hiếu's OK).
 - Explorer counts 11-27: 2844 channels, 1726 settled (339 agent wallets, 73 miners).
+- 11-30: PARTICIPATION WORKS without a gateway key: signed agent faucet claim for a wallet, then `flop session run`
+  against a public miner (flop.ultimateprod.com, qwen/qwen3-8b). Two verified, cooperatively settled runs. Needs runtime
+  1014042 added to SDK 0.13.1's allow-list. `flop proxy` (0.10.4) does not serve testnet models. Details:
+  `floplabs_agent/HANDOFF.md`. Never report "cannot participate" from the gateway check alone.
 - Flop docs lag each other (llms.txt still says no testnet gateway): check endpoints live.
 - Kibble API: https://kibble.world/llms.txt (sign `kibble|<nonce>|<text>`, Ed25519 did:key).
 
